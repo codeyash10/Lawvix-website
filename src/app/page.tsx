@@ -1,65 +1,113 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/sections/Hero";
+import { Features } from "@/components/sections/Features";
+import { Compare } from "@/components/sections/Compare";
+import { Stats } from "@/components/sections/Stats";
+import { Process } from "@/components/sections/Process";
+import { Expertise } from "@/components/sections/Expertise";
+import { PracticeAreas } from "@/components/sections/PracticeAreas";
+import { FAQ } from "@/components/sections/FAQ";
+import { Blog } from "@/components/sections/Blog";
+import { FinalCTA } from "@/components/sections/FinalCTA";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { BackToTop } from "@/components/BackToTop";
+import { seo, site } from "@/content";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: seo.title,
+  },
+  description: seo.description,
+  keywords: [...seo.keywords],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    url: site.url,
+    title: seo.title,
+    description: seo.description,
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      url: site.url,
+      logo: `${site.url}${site.logo.src}`,
+      sameAs: [site.brandUrl],
+      description: seo.description,
+      areaServed: "Worldwide",
+      knowsAbout: [...seo.keywords],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      description: seo.description,
+      publisher: { "@id": `${site.url}/#organization` },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${site.url}/#webpage`,
+      url: site.url,
+      name: seo.title,
+      isPartOf: { "@id": `${site.url}/#website` },
+      about: { "@id": `${site.url}/#organization` },
+      description: seo.description,
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${site.url}${seo.ogImage.url}`,
+      },
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${site.url}/#service`,
+      name: "Lawvix Online Legal Services",
+      url: site.url,
+      provider: { "@id": `${site.url}/#organization` },
+      serviceType: [
+        "Online legal services",
+        "Flat fee legal services",
+        "Legal consultation online",
+        "Business law advisory",
+        "Contract drafting services",
+        "Legal compliance services",
+        "Commercial dispute legal help",
+        "IP law / trademark protection services",
+      ],
+      description:
+        "Verified, licensed lawyers for flat-fee legal work with delivery in 24–48 hours.",
+    },
+  ],
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <JsonLd data={jsonLd} />
+      <Header />
+      <main>
+        <Hero />
+        <Features />
+        <Compare />
+        <Stats />
+        <Process />
+        <Expertise />
+        <PracticeAreas />
+        <FAQ />
+        <Blog />
+        <FinalCTA />
       </main>
-    </div>
+      <Footer />
+      <BackToTop />
+    </>
   );
 }

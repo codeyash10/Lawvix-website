@@ -1,0 +1,114 @@
+"use client";
+
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import { Play } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { hero } from "@/content";
+import { scrollToSection } from "@/lib/scroll";
+import { easeOutExpo, heroContainer, heroItem } from "@/lib/motion";
+
+export function Hero() {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <section
+      id={hero.id}
+      className="relative flex min-h-[100svh] w-full overflow-hidden"
+    >
+      <motion.div
+        className="absolute inset-0"
+        initial={reduceMotion ? false : { scale: 1.18, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1.8, ease: easeOutExpo }}
+      >
+        <Image
+          src={hero.image.src}
+          alt={hero.image.alt}
+          fill
+          priority
+          className="object-cover object-[center_35%] grayscale sm:object-center"
+          sizes="100vw"
+        />
+      </motion.div>
+
+      <motion.div
+        className="absolute inset-0 bg-black/50 md:bg-transparent"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.2, delay: 0.15 }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/75 md:hidden" />
+      <div className="absolute inset-0 hidden bg-gradient-to-r from-black/85 via-black/55 to-black/20 md:block" />
+      <div className="absolute inset-0 hidden bg-gradient-to-t from-black/45 via-transparent to-black/25 md:block" />
+
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-5 pb-10 pt-[16rem] sm:justify-center sm:px-6 sm:pb-12 sm:pt-28 md:px-8 md:pb-24 md:pt-28">
+        <motion.div
+          className="w-full max-w-xl md:max-w-2xl"
+          variants={heroContainer}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.p
+            variants={heroItem}
+            className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-white/65 sm:mb-4 sm:text-xs"
+          >
+            {hero.eyebrow}
+          </motion.p>
+
+          <motion.h1
+            variants={heroItem}
+            className="text-[2rem] font-semibold leading-[1.12] tracking-tight text-white sm:text-[2.5rem] md:text-5xl lg:text-6xl xl:text-[4.25rem]"
+          >
+            {hero.headline}
+          </motion.h1>
+
+          <motion.p
+            variants={heroItem}
+            className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-white/75 sm:mt-5 sm:text-base md:mt-6 md:text-lg"
+          >
+            {hero.subcopy}
+          </motion.p>
+
+          <motion.div
+            variants={heroItem}
+            className="mt-7 flex w-full flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+          >
+            <Button
+              href={hero.primaryCta.href}
+              variant="light"
+              size="lg"
+              className="w-full justify-center sm:w-auto"
+            >
+              {hero.primaryCta.label}
+            </Button>
+
+            <a
+              href={hero.secondaryCta.href}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection(hero.secondaryCta.href);
+              }}
+              className="inline-flex min-h-11 items-center justify-center gap-2 text-sm font-medium text-white/90 underline-offset-4 transition hover:text-white hover:underline sm:hidden"
+            >
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/40">
+                <Play size={12} fill="currentColor" />
+              </span>
+              {hero.secondaryCta.label}
+            </a>
+
+            <Button
+              href={hero.secondaryCta.href}
+              variant="secondary"
+              size="lg"
+              className="hidden justify-center border-white/50 sm:inline-flex sm:w-auto"
+              icon={<Play size={14} fill="currentColor" />}
+            >
+              {hero.secondaryCta.label}
+            </Button>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
