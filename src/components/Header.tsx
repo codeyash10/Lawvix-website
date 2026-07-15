@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/Button";
 import { scrollToSection } from "@/lib/scroll";
 import { header as headerContent, site } from "@/content";
 import { cn } from "@/lib/utils";
@@ -175,20 +174,6 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <Button
-            href={headerContent.cta.href}
-            size="sm"
-            variant={scrolled ? "primary" : "light"}
-            onClick={(e) => {
-              // Non-hash CTAs → Coming Soon modal via global handler
-              if (!headerContent.cta.href.startsWith("#")) return;
-              e.preventDefault();
-              goTo(headerContent.cta.href);
-            }}
-          >
-            {headerContent.cta.label}
-          </Button>
-
           {/* Crediple-style: YAKA lands in header after scroll */}
           <AnimatePresence mode="popLayout">
             {scrolled ? (
@@ -298,20 +283,6 @@ export function Header() {
                   </motion.a>
                 );
               })}
-              <Button
-                href={headerContent.cta.href}
-                className="mt-6 w-full"
-                onClick={(e) => {
-                  if (!headerContent.cta.href.startsWith("#")) {
-                    setOpen(false);
-                    return;
-                  }
-                  e.preventDefault();
-                  goTo(headerContent.cta.href);
-                }}
-              >
-                {headerContent.cta.label}
-              </Button>
             </nav>
           </motion.div>
         )}

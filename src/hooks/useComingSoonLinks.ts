@@ -25,6 +25,10 @@ function shouldShowComingSoon(anchor: HTMLAnchorElement) {
   if (href === "/" || href === "#" || href === "#top") return false;
   if (/^https?:\/\//i.test(href)) return false;
 
+  // Live routes that already have pages
+  const path = href.split(/[?#]/)[0];
+  if (path === "/privacy" || path === "/terms") return false;
+
   // Explicit mark
   if (anchor.dataset.comingSoon === "true") return true;
 

@@ -13,7 +13,7 @@ export function Expertise() {
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:gap-10 sm:px-5 md:px-8 lg:grid-cols-2 lg:gap-16">
         <Reveal
           variants={scaleIn}
-          className="relative order-2 aspect-[4/3] max-h-[420px] overflow-hidden sm:aspect-[16/10] lg:order-1 lg:aspect-[4/5] lg:max-h-none"
+          className="relative order-2 aspect-[4/3] max-h-[320px] overflow-hidden sm:aspect-[16/10] sm:max-h-[360px] lg:order-1 lg:aspect-[5/4] lg:max-h-[420px]"
         >
           <motion.div
             className="absolute inset-0"
