@@ -5,9 +5,14 @@ export const site = {
   url: "https://www.lawvix.com",
   email: "hello@lawvix.com",
   brandUrl: "https://crediple.com/brands/Lawvix/",
+  yakaTagline: "A YAKA Brand",
   logo: {
     src: "/images/logo.png",
     alt: "Lawvix",
+  },
+  yaka: {
+    src: "/images/yaka-light.png",
+    alt: "A YAKA Brand",
   },
 } as const;
 
@@ -45,50 +50,35 @@ export const header = {
     { label: "Resources", href: "#resources" },
     { label: "Contact Us", href: "#contact" },
   ],
-  cta: { label: "Get Started", href: "#contact" },
+  cta: { label: "Get Started", href: "/get-started" },
 } as const;
 
 export const footer = {
   blurb:
     "Verified, licensed lawyers for flat-fee legal work — contracts, compliance, disputes & IP. Get help in 24–48 hours, not weeks.",
-  newsletter: {
-    heading: "Stay informed",
-    description: "Monthly insights on legal operations and modern counsel.",
-    placeholder: "Enter your email",
-    submitLabel: "Subscribe",
-  },
   solutions: {
     heading: "Solutions",
     links: [
-      { label: "Business Law", href: "#practice-areas" },
-      { label: "Contracts", href: "#practice-areas" },
-      { label: "Compliance", href: "#practice-areas" },
-      { label: "Disputes", href: "#practice-areas" },
-      { label: "IP Law", href: "#practice-areas" },
+      { label: "Business Law", href: "/solutions/business-law" },
+      { label: "Contracts", href: "/solutions/contracts" },
+      { label: "Compliance", href: "/solutions/compliance" },
+      { label: "Disputes", href: "/solutions/disputes" },
+      { label: "IP Law", href: "/solutions/ip-law" },
     ],
   },
   company: {
     heading: "Company",
     links: [
-      { label: "About", href: "#solutions" },
-      { label: "Features", href: "#features" },
-      { label: "Resources", href: "#resources" },
-      { label: "Compare", href: "#compare" },
-      { label: "Contact", href: "#contact" },
-    ],
-  },
-  follow: {
-    heading: "Follow us",
-    description: "Online legal services with verified professionals worldwide.",
-    social: [
-      { label: "LinkedIn", href: "#contact" },
-      { label: "X", href: "#contact" },
-      { label: "Instagram", href: "#contact" },
+      { label: "About", href: "/about" },
+      { label: "Features", href: "/features" },
+      { label: "Resources", href: "/resources" },
+      { label: "Compare", href: "/compare" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   copyright: "© 2026 Lawvix. All rights reserved.",
   legal: [
-    { label: "Privacy Policy", href: "#contact" },
-    { label: "Terms of Service", href: "#contact" },
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Service", href: "/terms" },
   ],
 } as const;

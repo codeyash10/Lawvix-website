@@ -98,7 +98,6 @@ export const process = {
   id: "process",
   eyebrow: "How it works",
   headline: "Simple. Transparent. Streamlined.",
-  cta: { label: "Get Started Now", href: "#contact" },
   steps: [
     {
       num: "01",
@@ -130,7 +129,6 @@ export const expertise = {
   headline: "Where expertise meets innovation",
   subcopy:
     "Technology accelerates the work — expertise steers it. Together, they deliver legal outcomes you can trust.",
-  cta: { label: "Connect With Us", href: "#contact" },
   points: [
     {
       icon: "MessageSquare" as IconName,
@@ -284,8 +282,7 @@ export const finalCta = {
   id: "contact",
   headline: "Your legal partner in every step of the way",
   subcopy:
-    "Book a consultation and experience legal work that feels clear, modern, and firmly in control.",
-  cta: { label: "Book a Consultation", href: "#contact" },
+    "Experience the future of legal services with Lawvix. Reliable. Transparent. Efficient.",
 } as const;
 
 /** Convenience bundle for the homepage */
