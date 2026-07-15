@@ -114,7 +114,7 @@ export function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-300",
         scrolled || open
-          ? "bg-white/95 backdrop-blur-md border-b border-black/8 shadow-sm"
+          ? "border-b border-navy/8 bg-white/95 shadow-sm backdrop-blur-md"
           : "bg-transparent",
       )}
     >
@@ -140,7 +140,7 @@ export function Header() {
           />
         </a>
 
-        <nav className="hidden items-center gap-6 xl:gap-8 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Primary">
           {links.map((link) => {
             const isActive = activeHref === link.href;
             return (
@@ -156,8 +156,8 @@ export function Header() {
                   "relative pb-1.5 text-sm font-medium tracking-tight transition-colors",
                   scrolled
                     ? isActive
-                      ? "text-black"
-                      : "text-neutral-700 hover:text-black"
+                      ? "text-navy"
+                      : "text-muted hover:text-navy"
                     : "text-white/85 hover:text-white",
                 )}
               >
@@ -165,7 +165,7 @@ export function Header() {
                 <span
                   aria-hidden
                   className={cn(
-                    "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-black transition-transform duration-300 ease-out",
+                    "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-brand transition-transform duration-300 ease-out",
                     isActive ? "scale-x-100" : "scale-x-0",
                   )}
                 />
@@ -179,7 +179,6 @@ export function Header() {
             href={headerContent.cta.href}
             size="sm"
             variant={scrolled ? "primary" : "light"}
-            className={!scrolled ? "bg-white text-black" : undefined}
             onClick={(e) => {
               e.preventDefault();
               goTo(headerContent.cta.href);
@@ -195,7 +194,7 @@ export function Header() {
           aria-expanded={open}
           className={cn(
             "relative z-10 inline-flex h-11 w-11 items-center justify-center lg:hidden",
-            scrolled || open ? "text-black" : "text-white",
+            scrolled || open ? "text-navy" : "text-white",
           )}
           onClick={() => setOpen((v) => !v)}
         >
@@ -223,9 +222,7 @@ export function Header() {
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.05 * i }}
-                    className={cn(
-                      "relative flex min-h-12 w-fit items-center pb-1 text-2xl font-semibold tracking-tight text-black",
-                    )}
+                    className="relative flex min-h-12 w-fit items-center pb-1 text-2xl font-semibold tracking-tight text-navy"
                     onClick={(e) => {
                       e.preventDefault();
                       goTo(link.href);
@@ -235,7 +232,7 @@ export function Header() {
                     <span
                       aria-hidden
                       className={cn(
-                        "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-black transition-transform duration-300 ease-out",
+                        "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-brand transition-transform duration-300 ease-out",
                         isActive ? "scale-x-100" : "scale-x-0",
                       )}
                     />

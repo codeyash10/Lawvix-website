@@ -13,20 +13,24 @@ type ButtonProps = {
   onClick?: (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
   type?: "button" | "submit";
   icon?: React.ReactNode;
+  iconPosition?: "left" | "right";
 };
 
 const variants = {
-  primary: "bg-black text-white hover:bg-neutral-800 border border-black",
-  light: "bg-white text-black hover:bg-neutral-100 border border-white",
-  secondary: "bg-transparent text-white border border-white/70 hover:bg-white/10",
-  outline: "bg-transparent text-black border border-black hover:bg-black hover:text-white",
-  ghost: "bg-transparent text-black border border-transparent hover:underline",
+  primary:
+    "bg-brand text-white hover:bg-[#1a75ff] border border-brand shadow-[0_0_24px_rgba(0,102,255,0.45)]",
+  light: "bg-white text-navy hover:bg-white/90 border border-white",
+  secondary:
+    "bg-transparent text-white border border-white/40 hover:bg-white/10 hover:border-white/70",
+  outline:
+    "bg-transparent text-navy border border-navy/20 hover:border-brand hover:text-brand",
+  ghost: "bg-transparent text-navy border border-transparent hover:text-brand",
 };
 
 const sizes = {
-  sm: "min-h-10 px-4 py-2 text-sm",
-  md: "min-h-11 px-5 py-3 text-sm sm:px-6",
-  lg: "min-h-12 px-6 py-3.5 text-sm sm:px-8 sm:text-base",
+  sm: "min-h-10 px-5 py-2 text-sm rounded-full",
+  md: "min-h-11 px-6 py-3 text-sm sm:px-7 rounded-full",
+  lg: "min-h-12 px-7 py-3.5 text-sm sm:px-9 sm:text-base rounded-full",
 };
 
 export function Button({
@@ -38,9 +42,10 @@ export function Button({
   onClick,
   type = "button",
   icon,
+  iconPosition = "left",
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 font-medium tracking-tight transition-colors duration-300 rounded-none cursor-pointer",
+    "inline-flex items-center justify-center gap-2 font-semibold tracking-tight transition-colors duration-300 cursor-pointer",
     variants[variant],
     sizes[size],
     className,
@@ -48,8 +53,9 @@ export function Button({
 
   const content = (
     <>
-      {icon}
+      {icon && iconPosition === "left" ? icon : null}
       {children}
+      {icon && iconPosition === "right" ? icon : null}
     </>
   );
 

@@ -28,11 +28,11 @@ function StepBadge({
   const peak = (index + 0.5) / steps.length;
   const backgroundColor = useTransform(progress, (value) => {
     const near = Math.abs(value - peak) < 0.14;
-    return near ? "#ffffff" : "#000000";
+    return near ? "#ffffff" : "#050A18";
   });
   const color = useTransform(progress, (value) => {
     const near = Math.abs(value - peak) < 0.14;
-    return near ? "#000000" : "#ffffff";
+    return near ? "#050A18" : "#ffffff";
   });
   const scale = useTransform(progress, (value) => {
     const near = Math.abs(value - peak) < 0.14;
@@ -41,7 +41,7 @@ function StepBadge({
 
   return (
     <motion.div
-      className="flex h-12 w-12 items-center justify-center rounded-lg border-2 border-black text-sm font-semibold sm:h-14 sm:w-14 sm:text-base"
+      className="flex h-12 w-12 items-center justify-center rounded-lg border-2 border-navy text-sm font-semibold sm:h-14 sm:w-14 sm:text-base"
       style={{ backgroundColor, color, scale }}
     >
       {label}
@@ -99,7 +99,7 @@ export function Process() {
     <section
       id={process.id}
       ref={sectionRef}
-      className="bg-[#F7F7F7] py-16 sm:py-20 md:py-28"
+      className="bg-[#F7F9FC] py-16 sm:py-20 md:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-8">
         <Reveal variants={fadeUpBlur}>
@@ -116,11 +116,11 @@ export function Process() {
           <div className="pointer-events-none absolute left-0 right-0 top-6 sm:top-7">
             <div className="relative mx-[6.5%] h-px bg-neutral-300 lg:mx-[7%]">
               <motion.div
-                className="absolute inset-y-0 left-0 origin-left bg-black"
+                className="absolute inset-y-0 left-0 origin-left bg-brand"
                 style={{ width: lineWidth }}
               />
               <motion.div
-                className="absolute top-1/2 z-20 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black shadow-[0_0_0_5px_rgba(0,0,0,0.08)]"
+                className="absolute top-1/2 z-20 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand shadow-[0_0_0_5px_rgba(0,102,255,0.18)]"
                 style={{ left: dotLeft }}
               />
             </div>
@@ -152,11 +152,11 @@ export function Process() {
         <div className="relative mt-12 md:hidden">
           <div className="absolute bottom-3 left-6 top-3 w-px bg-neutral-300">
             <motion.div
-              className="absolute inset-x-0 top-0 origin-top bg-black"
+              className="absolute inset-x-0 top-0 origin-top bg-brand"
               style={{ height: lineHeight }}
             />
             <motion.div
-              className="absolute left-1/2 z-20 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black shadow-[0_0_0_4px_rgba(0,0,0,0.08)]"
+              className="absolute left-1/2 z-20 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand shadow-[0_0_0_4px_rgba(0,102,255,0.18)]"
               style={{ top: dotTop }}
             />
           </div>
@@ -187,7 +187,7 @@ export function Process() {
           <Button
             href={process.cta.href}
             size="lg"
-            className="w-full rounded-sm px-10 text-xs tracking-[0.16em] uppercase sm:w-auto sm:text-sm"
+            className="w-full px-10 text-xs tracking-[0.16em] uppercase sm:w-auto sm:text-sm"
           >
             {process.cta.label}
           </Button>

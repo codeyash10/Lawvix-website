@@ -61,7 +61,7 @@ export function PracticeAreas() {
   return (
     <section
       id={practiceAreas.id}
-      className="bg-[#F7F7F7] py-16 sm:py-20 md:py-28"
+      className="bg-[#F7F9FC] py-16 sm:py-20 md:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
         <Reveal variants={fadeUpBlur} className="text-left">
@@ -99,7 +99,7 @@ export function PracticeAreas() {
                   {isOpen && (
                     <span
                       aria-hidden
-                      className="absolute inset-y-0 left-0 w-[3px] bg-black"
+                      className="absolute inset-y-0 left-0 w-[3px] bg-brand"
                     />
                   )}
                   <Icon
@@ -175,7 +175,7 @@ export function PracticeAreas() {
                     {selected && (
                       <span
                         aria-hidden
-                        className="absolute inset-y-0 left-0 w-[3px] bg-black"
+                        className="absolute inset-y-0 left-0 w-[3px] bg-brand"
                       />
                     )}
                     <Icon

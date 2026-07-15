@@ -9,7 +9,7 @@ const cellPad = "px-5 py-4 md:px-6 md:py-5";
 
 export function Compare() {
   return (
-    <section id={compare.id} className="bg-[#F5F5F5] py-16 sm:py-20 md:py-28">
+    <section id={compare.id} className="bg-surface py-16 sm:py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-8">
         <Reveal variants={fadeUpBlur} className="max-w-3xl text-left">
           <p className="text-sm font-medium uppercase tracking-[0.18em] text-neutral-500">
@@ -54,7 +54,7 @@ export function Compare() {
                   </div>
                 </div>
 
-                <div className="bg-black px-5 py-4">
+                <div className="bg-navy px-5 py-4">
                   <div className="flex items-start gap-3">
                     <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/15 text-white">
                       <Check size={12} strokeWidth={2.5} />
@@ -83,7 +83,7 @@ export function Compare() {
               <col className="w-[36%]" />
             </colgroup>
             <thead>
-              <tr className="bg-black text-white">
+              <tr className="bg-navy text-white">
                 <th
                   scope="col"
                   className={`${cellPad} align-middle text-sm font-semibold md:text-base`}
@@ -126,7 +126,7 @@ export function Compare() {
                     {row.traditional}
                   </td>
                   <td
-                    className={`${cellPad} align-top bg-black/[0.03] text-sm font-medium leading-relaxed text-black md:text-base`}
+                    className={`${cellPad} align-top bg-surface-blue/40 text-sm font-medium leading-relaxed text-black md:text-base`}
                   >
                     {row.lawvix}
                   </td>

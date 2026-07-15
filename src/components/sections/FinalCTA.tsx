@@ -11,11 +11,11 @@ export function FinalCTA() {
   return (
     <section
       id={finalCta.id}
-      className="relative overflow-hidden bg-black py-16 sm:py-20 md:py-28"
+      className="relative overflow-hidden bg-navy cta-pinstripe py-16 sm:py-20 md:py-28"
     >
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_left,rgba(255,255,255,0.08),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_left,rgba(0,102,255,0.22),transparent_55%)]"
         initial={{ opacity: 0, scale: 0.8 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}

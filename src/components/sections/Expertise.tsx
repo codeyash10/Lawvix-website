@@ -10,7 +10,7 @@ import { fadeUp, scaleIn, slideInRight, staggerContainer } from "@/lib/motion";
 
 export function Expertise() {
   return (
-    <section id={expertise.id} className="bg-[#F5F5F5] py-16 sm:py-20 md:py-28">
+    <section id={expertise.id} className="bg-surface py-16 sm:py-20 md:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:gap-10 sm:px-5 md:px-8 lg:grid-cols-2 lg:gap-16">
         <Reveal
           variants={scaleIn}
