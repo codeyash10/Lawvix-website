@@ -174,32 +174,91 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-3 lg:flex">
           <Button
             href={headerContent.cta.href}
             size="sm"
             variant={scrolled ? "primary" : "light"}
             onClick={(e) => {
+              // Non-hash CTAs → Coming Soon modal via global handler
+              if (!headerContent.cta.href.startsWith("#")) return;
               e.preventDefault();
               goTo(headerContent.cta.href);
             }}
           >
             {headerContent.cta.label}
           </Button>
+
+          {/* Crediple-style: YAKA lands in header after scroll */}
+          <AnimatePresence mode="popLayout">
+            {scrolled ? (
+              <motion.div
+                key="header-yaka"
+                initial={{ opacity: 0, width: 0, scale: 0.85 }}
+                animate={{ opacity: 1, width: "auto", scale: 1 }}
+                exit={{ opacity: 0, width: 0, scale: 0.85 }}
+                transition={{ type: "spring", stiffness: 180, damping: 22 }}
+                className="flex items-center gap-3 overflow-hidden pl-1 select-none"
+              >
+                <div className="h-5 w-px shrink-0 bg-navy/15" />
+                <a
+                  href={site.brandUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="A YAKA Brand"
+                  className="relative block h-5 w-[22px] shrink-0"
+                >
+                  <Image
+                    src={site.yaka.src}
+                    alt="YAKA"
+                    fill
+                    sizes="22px"
+                    className="object-contain"
+                  />
+                </a>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
         </div>
 
-        <button
-          type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          className={cn(
-            "relative z-10 inline-flex h-11 w-11 items-center justify-center lg:hidden",
-            scrolled || open ? "text-navy" : "text-white",
-          )}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <AnimatePresence>
+            {scrolled ? (
+              <motion.a
+                key="header-yaka-mobile"
+                href={site.brandUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="A YAKA Brand"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.2 }}
+                className="relative h-7 w-7 shrink-0"
+              >
+                <Image
+                  src={site.yaka.src}
+                  alt="YAKA"
+                  fill
+                  sizes="28px"
+                  className="object-contain"
+                />
+              </motion.a>
+            ) : null}
+          </AnimatePresence>
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className={cn(
+              "relative z-10 inline-flex h-11 w-11 items-center justify-center",
+              scrolled || open ? "text-navy" : "text-white",
+            )}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -243,6 +302,10 @@ export function Header() {
                 href={headerContent.cta.href}
                 className="mt-6 w-full"
                 onClick={(e) => {
+                  if (!headerContent.cta.href.startsWith("#")) {
+                    setOpen(false);
+                    return;
+                  }
                   e.preventDefault();
                   goTo(headerContent.cta.href);
                 }}

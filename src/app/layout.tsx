@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
+import { AppShell } from "@/components/AppShell";
 import { seo, site } from "@/content";
 import "./globals.css";
 
@@ -87,7 +88,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
       <body className="min-h-full font-sans text-foreground antialiased">
-        {children}
+        {/* Run before paint so refresh never restores mid-page scroll */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if("scrollRestoration"in history)history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);window.scrollTo(0,0);}catch(e){}`,
+          }}
+        />
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

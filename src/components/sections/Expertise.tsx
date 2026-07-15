@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/Button";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { expertise } from "@/content";
 import { getIcon } from "@/content/icons";
@@ -69,12 +68,6 @@ export function Expertise() {
               );
             })}
           </Stagger>
-
-          <Reveal className="mt-8 sm:mt-10">
-            <Button href={expertise.cta.href} className="w-full sm:w-auto">
-              {expertise.cta.label}
-            </Button>
-          </Reveal>
         </div>
       </div>
     </section>

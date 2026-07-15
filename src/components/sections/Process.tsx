@@ -8,7 +8,6 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { process } from "@/content";
 import { fadeUpBlur } from "@/lib/motion";
@@ -182,16 +181,6 @@ export function Process() {
             ))}
           </div>
         </div>
-
-        <Reveal className="mt-14 flex justify-start sm:mt-16">
-          <Button
-            href={process.cta.href}
-            size="lg"
-            className="w-full px-10 text-xs tracking-[0.16em] uppercase sm:w-auto sm:text-sm"
-          >
-            {process.cta.label}
-          </Button>
-        </Reveal>
       </div>
     </section>
   );

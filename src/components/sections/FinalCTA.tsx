@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Scale } from "lucide-react";
-import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { finalCta } from "@/content";
 import { fadeUpBlur, springSoft } from "@/lib/motion";
@@ -24,14 +23,14 @@ export function FinalCTA() {
 
       <Reveal
         variants={fadeUpBlur}
-        className="relative mx-auto max-w-7xl px-4 text-left sm:px-5 md:px-8"
+        className="relative mx-auto max-w-7xl px-4 text-center sm:px-5 md:px-8"
       >
         <motion.div
           initial={{ rotate: -18, scale: 0.6, opacity: 0 }}
           whileInView={{ rotate: 0, scale: 1, opacity: 1 }}
           viewport={{ once: true }}
           transition={springSoft}
-          className="mb-6 flex h-14 w-14 items-center justify-center text-white"
+          className="mx-auto mb-6 flex h-14 w-14 items-center justify-center text-white"
         >
           <motion.div
             animate={{ y: [0, -4, 0] }}
@@ -40,28 +39,12 @@ export function FinalCTA() {
             <Scale size={40} strokeWidth={1.25} />
           </motion.div>
         </motion.div>
-        <h2 className="max-w-3xl text-[1.75rem] font-semibold tracking-tight text-white sm:text-3xl md:text-4xl lg:text-5xl">
+        <h2 className="mx-auto max-w-3xl text-[1.75rem] font-semibold tracking-tight text-white sm:text-3xl md:text-4xl lg:text-5xl">
           {finalCta.headline}
         </h2>
-        <p className="mt-5 max-w-lg text-sm text-white/65 sm:text-base">
+        <p className="mx-auto mt-5 max-w-lg text-sm text-white/65 sm:text-base">
           {finalCta.subcopy}
         </p>
-        <motion.div
-          className="mt-8 flex justify-start sm:mt-10"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <Button
-            href={finalCta.cta.href}
-            variant="light"
-            size="lg"
-            className="w-full sm:w-auto"
-          >
-            {finalCta.cta.label}
-          </Button>
-        </motion.div>
       </Reveal>
     </section>
   );

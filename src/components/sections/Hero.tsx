@@ -3,13 +3,30 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Play } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useIntroPhase } from "@/components/AppShell";
 import { Button } from "@/components/ui/Button";
+import { YakaBrandMark } from "@/components/YakaBrandMark";
 import { hero } from "@/content";
 import { scrollToSection } from "@/lib/scroll";
 import { easeOutExpo, heroContainer, heroItem } from "@/lib/motion";
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
+  const { phase } = useIntroPhase();
+  const [showYaka, setShowYaka] = useState(true);
+
+  useEffect(() => {
+    const update = () => {
+      // Hide when header becomes solid — YAKA moves into the header
+      setShowYaka(window.scrollY <= 24);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  const showStaticYaka = phase === "ready" && showYaka;
 
   return (
     <section
@@ -42,6 +59,28 @@ export function Hero() {
       <div className="absolute inset-0 hidden bg-gradient-to-r from-navy/90 via-navy/55 to-navy/20 md:block" />
       <div className="absolute inset-0 hidden bg-gradient-to-t from-navy/50 via-transparent to-navy/30 md:block" />
       <div className="pointer-events-none absolute inset-0 hero-glow opacity-80" />
+
+      {/* Crediple-style YAKA slot — fly target, then static until scroll */}
+      <div
+        id="yaka-logo-anchor"
+        className="pointer-events-none absolute top-[4.25rem] right-2 z-20 sm:right-3 md:top-20 md:right-4 lg:top-24 lg:right-8 xl:right-12"
+      >
+        {showStaticYaka ? (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.35 }}
+          >
+            <YakaBrandMark tone="dark" />
+          </motion.div>
+        ) : phase === "flying" || (phase === "ready" && !showYaka) ? (
+          // Invisible stub so FloatingYaka can measure the slot
+          <div
+            className="h-6 w-6 opacity-0 sm:h-10 sm:w-10 md:h-14 md:w-14 xl:h-16 xl:w-16"
+            aria-hidden
+          />
+        ) : null}
+      </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-5 pb-10 pt-[16rem] sm:justify-center sm:px-6 sm:pb-12 sm:pt-28 md:px-8 md:pb-24 md:pt-28">
         <motion.div
