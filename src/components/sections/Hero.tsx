@@ -33,14 +33,15 @@ export function Hero() {
       </motion.div>
 
       <motion.div
-        className="absolute inset-0 bg-black/50 md:bg-transparent"
+        className="absolute inset-0 bg-navy/50 md:bg-transparent"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, delay: 0.15 }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/75 md:hidden" />
-      <div className="absolute inset-0 hidden bg-gradient-to-r from-black/85 via-black/55 to-black/20 md:block" />
-      <div className="absolute inset-0 hidden bg-gradient-to-t from-black/45 via-transparent to-black/25 md:block" />
+      <div className="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/50 to-navy/85 md:hidden" />
+      <div className="absolute inset-0 hidden bg-gradient-to-r from-navy/90 via-navy/55 to-navy/20 md:block" />
+      <div className="absolute inset-0 hidden bg-gradient-to-t from-navy/50 via-transparent to-navy/30 md:block" />
+      <div className="pointer-events-none absolute inset-0 hero-glow opacity-80" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-5 pb-10 pt-[16rem] sm:justify-center sm:px-6 sm:pb-12 sm:pt-28 md:px-8 md:pb-24 md:pt-28">
         <motion.div

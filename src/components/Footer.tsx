@@ -36,37 +36,37 @@ const socialIcons = {
 
 export function Footer() {
   return (
-    <footer className="bg-[#F5F5F5]">
+    <footer className="border-t border-white/10 bg-navy text-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-5 sm:py-16 md:px-8 lg:py-20">
-        <div className="flex flex-col gap-10 border-b border-black/10 pb-10 lg:flex-row lg:items-start lg:justify-between lg:gap-16 lg:pb-14">
+        <div className="flex flex-col gap-10 border-b border-white/10 pb-10 lg:flex-row lg:items-start lg:justify-between lg:gap-16 lg:pb-14">
           <div className="max-w-md">
             <Image
-              src={site.logo.src}
+              src="/images/logo-white.png"
               alt={site.logo.alt}
               width={95}
               height={42}
               className="h-8 w-auto"
             />
-            <p className="mt-5 text-sm leading-relaxed text-neutral-600 sm:text-[15px]">
+            <p className="mt-5 text-sm leading-relaxed text-slate-400 sm:text-[15px]">
               {footer.blurb}
             </p>
             <a
               href={`mailto:${site.email}`}
-              className="mt-4 inline-block text-sm font-medium text-black underline-offset-4 hover:underline"
+              className="mt-4 inline-block text-sm font-medium text-white underline-offset-4 hover:text-brand-bright hover:underline"
             >
               {site.email}
             </a>
           </div>
 
           <div className="w-full max-w-md lg:max-w-sm">
-            <p className="text-sm font-semibold tracking-tight text-black">
+            <p className="text-sm font-semibold tracking-tight text-white">
               {footer.newsletter.heading}
             </p>
-            <p className="mt-2 text-sm text-neutral-600">
+            <p className="mt-2 text-sm text-slate-400">
               {footer.newsletter.description}
             </p>
             <form
-              className="mt-5 flex border border-black bg-white"
+              className="mt-5 flex overflow-hidden rounded-full border border-white/15 bg-white/[0.06]"
               onSubmit={(e) => e.preventDefault()}
             >
               <label htmlFor="footer-email" className="sr-only">
@@ -77,11 +77,11 @@ export function Footer() {
                 type="email"
                 required
                 placeholder={footer.newsletter.placeholder}
-                className="min-h-12 min-w-0 flex-1 bg-transparent px-4 text-sm text-black outline-none placeholder:text-neutral-400"
+                className="min-h-12 min-w-0 flex-1 bg-transparent px-4 text-sm text-white outline-none placeholder:text-slate-500"
               />
               <button
                 type="submit"
-                className="inline-flex min-h-12 items-center gap-2 bg-black px-5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
+                className="inline-flex min-h-12 items-center gap-2 bg-brand px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1a75ff]"
               >
                 <span className="hidden sm:inline">{footer.newsletter.submitLabel}</span>
                 <ArrowRight size={16} />
@@ -92,7 +92,7 @@ export function Footer() {
 
         <div className="grid grid-cols-2 gap-8 pt-10 sm:grid-cols-3 sm:gap-10 lg:pt-14">
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-black">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
               {footer.solutions.heading}
             </h3>
             <ul className="mt-5 space-y-3">
@@ -100,7 +100,7 @@ export function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-sm text-neutral-600 transition-colors hover:text-black"
+                    className="text-sm text-slate-400 transition-colors hover:text-white"
                   >
                     {link.label}
                   </a>
@@ -110,7 +110,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-black">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
               {footer.company.heading}
             </h3>
             <ul className="mt-5 space-y-3">
@@ -118,7 +118,7 @@ export function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-sm text-neutral-600 transition-colors hover:text-black"
+                    className="text-sm text-slate-400 transition-colors hover:text-white"
                   >
                     {link.label}
                   </a>
@@ -128,7 +128,7 @@ export function Footer() {
           </div>
 
           <div className="col-span-2 sm:col-span-1">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-black">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
               {footer.follow.heading}
             </h3>
             <div className="mt-5 flex items-center gap-2.5">
@@ -139,29 +139,29 @@ export function Footer() {
                     key={label}
                     href={href}
                     aria-label={label}
-                    className="inline-flex h-10 w-10 items-center justify-center border border-black/15 bg-white text-black transition-colors hover:border-black hover:bg-black hover:text-white"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.08] text-slate-300 transition-colors hover:bg-brand hover:text-white"
                   >
                     <Icon />
                   </a>
                 );
               })}
             </div>
-            <p className="mt-5 max-w-[220px] text-sm leading-relaxed text-neutral-600">
+            <p className="mt-5 max-w-[220px] text-sm leading-relaxed text-slate-400">
               {footer.follow.description}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-black/10 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-5 text-left text-sm text-neutral-500 sm:flex-row sm:items-center sm:gap-8 sm:px-5 md:px-8">
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-5 text-left text-sm text-slate-500 sm:flex-row sm:items-center sm:gap-8 sm:px-5 md:px-8">
           <p>{footer.copyright}</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {footer.legal.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="transition-colors hover:text-black"
+                className="transition-colors hover:text-white"
               >
                 {link.label}
               </a>

@@ -47,7 +47,7 @@ export function Stats() {
   const inView = useInView(ref, { once: true, amount: 0.4 });
 
   return (
-    <section ref={ref} className="bg-black py-14 sm:py-16 md:py-20">
+    <section ref={ref} className="bg-navy py-14 sm:py-16 md:py-20">
       <Stagger
         className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 sm:gap-8 sm:px-5 md:grid-cols-4 md:gap-10 md:px-8"
         variants={staggerContainer}

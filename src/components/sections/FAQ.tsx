@@ -12,7 +12,7 @@ export function FAQ() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section className="bg-[#F5F5F5] py-16 sm:py-20 md:py-28">
+    <section className="bg-surface py-16 sm:py-20 md:py-28">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:gap-10 sm:px-5 md:px-8 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <Reveal variants={fadeUpBlur}>
           <p className="text-sm font-medium uppercase tracking-[0.18em] text-neutral-500">
@@ -46,7 +46,7 @@ export function FAQ() {
                       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                       className={cn(
                         "flex h-9 w-9 shrink-0 items-center justify-center border border-black/15 transition-colors",
-                        isOpen && "bg-black text-white",
+                        isOpen && "bg-brand text-white",
                       )}
                     >
                       {isOpen ? <Minus size={16} /> : <Plus size={16} />}

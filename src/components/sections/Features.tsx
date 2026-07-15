@@ -40,7 +40,7 @@ export function Features() {
                 <motion.article
                   initial="rest"
                   whileHover="hover"
-                  className="group flex h-full flex-col border border-black/10 bg-[#F5F5F5] p-5 transition-colors duration-300 hover:border-black/25 hover:bg-white sm:p-6"
+                  className="group flex h-full flex-col border border-navy/10 bg-surface p-5 transition-colors duration-300 hover:border-brand/25 hover:bg-white sm:p-6"
                 >
                   <motion.div
                     className="flex h-full flex-col"

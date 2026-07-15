@@ -37,7 +37,7 @@ export function BackToTop() {
           whileHover={{ scale: 1.08, y: -2 }}
           whileTap={{ scale: 0.94 }}
           transition={springSnappy}
-          className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 inline-flex h-11 w-11 items-center justify-center border border-black bg-black text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black sm:right-6 sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:h-12 sm:w-12"
+          className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 inline-flex h-11 w-11 items-center justify-center border border-brand bg-brand text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:right-6 sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:h-12 sm:w-12"
         >
           <motion.span
             animate={{ y: [0, -2, 0] }}
