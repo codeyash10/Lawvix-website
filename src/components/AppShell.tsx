@@ -8,12 +8,13 @@ import {
   useRef,
   useState,
 } from "react";
-import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { ComingSoonModal } from "@/components/ComingSoonModal";
 import { FloatingYaka } from "@/components/FloatingYaka";
+import { LegalModal } from "@/components/LegalModal";
 import { Preloader } from "@/components/Preloader";
 import { useComingSoonLinks } from "@/hooks/useComingSoonLinks";
+import { useLegalModal } from "@/hooks/useLegalModal";
 import {
   getInitialIntroPhase,
   isHomeIntroCompleted,
@@ -29,22 +30,14 @@ export function useIntroPhase() {
   return useContext(IntroContext);
 }
 
-/** Site chrome: Crediple-style YAKA preloader → fly to hero → ready (+ coming soon). */
+/** Site chrome: Crediple-style YAKA preloader → fly to hero → ready (+ coming soon / legal). */
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
   const { isOpen, pageName, closeModal } = useComingSoonLinks();
-  const [phase, setPhase] = useState<HomeIntroPhase>(() =>
-    isHome ? getInitialIntroPhase() : "ready",
-  );
+  const { activePage, closeLegal } = useLegalModal();
+  const [phase, setPhase] = useState<HomeIntroPhase>(() => getInitialIntroPhase());
   const loaderDoneRef = useRef(false);
 
   useEffect(() => {
-    if (!isHome) {
-      setPhase("ready");
-      return;
-    }
-
     // Always land at the top on load / refresh (preloader + hero handoff).
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
@@ -61,7 +54,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }
 
     return () => window.removeEventListener("pageshow", onPageShow);
-  }, [isHome]);
+  }, []);
 
   const handleLoaderComplete = useCallback(() => {
     if (loaderDoneRef.current) return;
@@ -74,17 +67,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setPhase("ready");
   }, []);
 
-  const contentReady = !isHome || phase === "ready" || phase === "flying";
-  const showIntro = isHome && phase === "loading";
-  const showFly = isHome && (phase === "flying" || phase === "ready");
+  const contentReady = phase === "ready" || phase === "flying";
 
   return (
-    <IntroContext.Provider value={{ phase: isHome ? phase : "ready" }}>
-      {showIntro ? <Preloader onComplete={handleLoaderComplete} /> : null}
-
-      {showFly ? (
-        <FloatingYaka phase={phase} onIntroComplete={handleIntroComplete} />
+    <IntroContext.Provider value={{ phase }}>
+      {phase === "loading" ? (
+        <Preloader onComplete={handleLoaderComplete} />
       ) : null}
+
+      {(phase === "flying" || phase === "ready") && (
+        <FloatingYaka phase={phase} onIntroComplete={handleIntroComplete} />
+      )}
 
       <motion.div
         initial={false}
@@ -101,6 +94,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </motion.div>
 
       <ComingSoonModal isOpen={isOpen} pageName={pageName} onClose={closeModal} />
+      <LegalModal activePage={activePage} onClose={closeLegal} />
     </IntroContext.Provider>
   );
 }

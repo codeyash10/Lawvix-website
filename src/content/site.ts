@@ -77,7 +77,7 @@ export const footer = {
   },
   copyright: "© 2026 Lawvix. All rights reserved.",
   legal: [
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms of Service", href: "/terms" },
+    { label: "Privacy Policy", href: "#legal-privacy-policy" },
+    { label: "Terms of Service", href: "#legal-terms-and-conditions" },
   ],
 } as const;
