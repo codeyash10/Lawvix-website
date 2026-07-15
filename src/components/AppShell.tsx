@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { ComingSoonModal } from "@/components/ComingSoonModal";
 import { FloatingYaka } from "@/components/FloatingYaka";
@@ -30,11 +31,20 @@ export function useIntroPhase() {
 
 /** Site chrome: Crediple-style YAKA preloader → fly to hero → ready (+ coming soon). */
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const { isOpen, pageName, closeModal } = useComingSoonLinks();
-  const [phase, setPhase] = useState<HomeIntroPhase>(() => getInitialIntroPhase());
+  const [phase, setPhase] = useState<HomeIntroPhase>(() =>
+    isHome ? getInitialIntroPhase() : "ready",
+  );
   const loaderDoneRef = useRef(false);
 
   useEffect(() => {
+    if (!isHome) {
+      setPhase("ready");
+      return;
+    }
+
     // Always land at the top on load / refresh (preloader + hero handoff).
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
@@ -51,7 +61,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }
 
     return () => window.removeEventListener("pageshow", onPageShow);
-  }, []);
+  }, [isHome]);
 
   const handleLoaderComplete = useCallback(() => {
     if (loaderDoneRef.current) return;
@@ -64,17 +74,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setPhase("ready");
   }, []);
 
-  const contentReady = phase === "ready" || phase === "flying";
+  const contentReady = !isHome || phase === "ready" || phase === "flying";
+  const showIntro = isHome && phase === "loading";
+  const showFly = isHome && (phase === "flying" || phase === "ready");
 
   return (
-    <IntroContext.Provider value={{ phase }}>
-      {phase === "loading" ? (
-        <Preloader onComplete={handleLoaderComplete} />
-      ) : null}
+    <IntroContext.Provider value={{ phase: isHome ? phase : "ready" }}>
+      {showIntro ? <Preloader onComplete={handleLoaderComplete} /> : null}
 
-      {(phase === "flying" || phase === "ready") && (
+      {showFly ? (
         <FloatingYaka phase={phase} onIntroComplete={handleIntroComplete} />
-      )}
+      ) : null}
 
       <motion.div
         initial={false}

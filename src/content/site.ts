@@ -50,7 +50,6 @@ export const header = {
     { label: "Resources", href: "#resources" },
     { label: "Contact Us", href: "#contact" },
   ],
-  cta: { label: "Get Started", href: "/get-started" },
 } as const;
 
 export const footer = {

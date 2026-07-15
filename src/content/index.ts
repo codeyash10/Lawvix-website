@@ -1,4 +1,6 @@
 export { site, seo, header, footer } from "./site";
+export { privacyPolicy } from "./privacy";
+export { termsOfService } from "./terms";
 export {
   homeContent,
   hero,

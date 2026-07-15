@@ -85,7 +85,9 @@ export function Footer() {
               <a
                 key={link.label}
                 href={link.href}
-                data-coming-soon="true"
+                {...(link.href === "/privacy" || link.href === "/terms"
+                  ? { "data-coming-soon": "false" }
+                  : { "data-coming-soon": "true" })}
                 className="text-[12px] text-slate-500 transition-colors hover:text-white sm:text-sm"
               >
                 {link.label}
