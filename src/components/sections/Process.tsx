@@ -98,7 +98,7 @@ export function Process() {
     <section
       id={process.id}
       ref={sectionRef}
-      className="bg-[#F7F9FC] py-16 sm:py-20 md:py-28"
+      className="bg-[#F7F9FC] py-10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-8">
         <Reveal variants={fadeUpBlur}>

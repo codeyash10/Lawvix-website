@@ -56,7 +56,7 @@ export function Footer() {
               <h3 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">
                 {footer.solutions.heading}
               </h3>
-              <ul className="space-y-2.5">
+              <ul>
                 {footer.solutions.links.map((link) => (
                   <li key={link.label}>
                     <a
@@ -75,7 +75,7 @@ export function Footer() {
               <h3 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">
                 {footer.company.heading}
               </h3>
-              <ul className="space-y-2.5">
+              <ul>
                 {footer.company.links.map((link) => (
                   <li key={link.label}>
                     <a
@@ -92,7 +92,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-2.5 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <div className="mt-4 flex flex-col gap-2.5 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
           <p className="text-[12px] text-slate-500 sm:text-sm">{footer.copyright}</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a

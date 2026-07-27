@@ -61,7 +61,7 @@ export function PracticeAreas() {
   return (
     <section
       id={practiceAreas.id}
-      className="bg-[#F7F9FC] py-16 sm:py-20 md:py-28"
+      className="bg-[#F7F9FC] py-10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
         <Reveal variants={fadeUpBlur} className="text-left">

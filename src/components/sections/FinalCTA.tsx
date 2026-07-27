@@ -10,7 +10,7 @@ export function FinalCTA() {
   return (
     <section
       id={finalCta.id}
-      className="relative overflow-hidden bg-navy cta-pinstripe py-16 sm:py-20 md:py-28"
+      className="relative overflow-hidden bg-navy cta-pinstripe py-10"
     >
       <motion.div
         aria-hidden
