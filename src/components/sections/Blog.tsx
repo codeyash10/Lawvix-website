@@ -8,7 +8,7 @@ import { fadeUpBlur, fadeUp, staggerContainer, springSoft } from "@/lib/motion";
 
 export function Blog() {
   return (
-    <section id={blog.id} className="bg-white py-16 sm:py-20 md:py-28">
+    <section id={blog.id} className="bg-white py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-8">
         <Reveal variants={fadeUpBlur} className="max-w-2xl">
           <p className="text-sm font-medium uppercase tracking-[0.18em] text-neutral-500">

@@ -12,7 +12,7 @@ export function FAQ() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section className="bg-surface py-16 sm:py-20 md:py-28">
+    <section className="bg-surface py-10">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:gap-10 sm:px-5 md:px-8 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <Reveal variants={fadeUpBlur}>
           <p className="text-sm font-medium uppercase tracking-[0.18em] text-neutral-500">

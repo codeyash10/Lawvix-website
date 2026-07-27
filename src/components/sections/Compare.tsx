@@ -9,7 +9,7 @@ const cellPad = "px-5 py-4 md:px-6 md:py-5";
 
 export function Compare() {
   return (
-    <section id={compare.id} className="bg-surface py-16 sm:py-20 md:py-28">
+    <section id={compare.id} className="bg-surface py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-8">
         <Reveal variants={fadeUpBlur} className="max-w-3xl text-left">
           <p className="text-sm font-medium uppercase tracking-[0.18em] text-neutral-500">

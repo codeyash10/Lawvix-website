@@ -82,7 +82,7 @@ export function Hero() {
         ) : null}
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-5 pb-10 pt-[16rem] sm:justify-center sm:px-6 sm:pb-12 sm:pt-28 md:px-8 md:pb-24 md:pt-28">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-5 pb-10 pt-[16rem] sm:justify-center sm:px-6 sm:pb-12 sm:pt-28 md:px-8 md:pb-14 md:pt-24">
         <motion.div
           className="w-full max-w-xl md:max-w-2xl"
           variants={heroContainer}
