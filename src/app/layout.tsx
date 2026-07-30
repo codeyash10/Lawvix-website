@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Geist } from "next/font/google";
 import { AppShell } from "@/components/AppShell";
 import { seo, site } from "@/content";
@@ -87,6 +88,24 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
+      <head>
+        <meta
+          name="google-site-verification"
+          content="RBKN34gz8ghGlnmM8EPHFay6MopxIojfFhyBBhcWSZ0"
+        />
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-00EMJNKFWL"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="ga4-script"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-00EMJNKFWL');`,
+          }}
+        />
+      </head>
       <body className="min-h-full font-sans text-foreground antialiased">
         {/* Run before paint so refresh never restores mid-page scroll */}
         <script
