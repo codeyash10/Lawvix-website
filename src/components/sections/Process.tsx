@@ -7,7 +7,7 @@ import { fadeUp, fadeUpBlur, staggerContainer } from "@/lib/motion";
 
 export function Process() {
   return (
-    <section id={process.id} className="bg-paper py-16 sm:py-20 md:py-28">
+    <section id={process.id} className="bg-[#FFFFFF] py-16 sm:py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-8">
         <Reveal
           variants={fadeUpBlur}
@@ -32,7 +32,7 @@ export function Process() {
         >
           {process.steps.map((step) => (
             <StaggerItem key={step.num} variants={fadeUp} className="h-full">
-              <div className="flex h-full flex-col gap-6 rounded-2xl border border-hairline bg-paper-soft p-5 sm:p-6">
+              <div className="flex h-full flex-col gap-6 rounded-2xl border border-hairline bg-[#FFFFFF] p-5 sm:p-6">
                 <div>
                   <span className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink text-sm font-semibold text-paper">
                     {step.num}

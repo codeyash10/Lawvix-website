@@ -16,7 +16,8 @@ export const hero = {
 export const features = {
   id: "features",
   eyebrow: "Features",
-  headline: "Built On Trust. Driven By Technology.",
+  headline: "Built On Trust.",
+  headline2: " Driven By Technology.",
   subcopy:
     "Lawvix brings together human judgment and modern tooling so every matter stays clear, secure, and on schedule.",
   items: [
@@ -50,9 +51,11 @@ export const features = {
 export const compare = {
   id: "compare",
   eyebrow: "Compare",
-  headline: "Standard vs. Lawvix",
+  headline: "Standard vs.",
+  headline2: "Lawvix",
   subcopy:
-    "See how a modern legal operating system outperforms legacy ways of working.",
+    "See how a modern legal operating system outperforms legacy ways",
+  subcopy2:"of working.",
   labels: {
     traditional: "Traditional",
     traditionalFull: "Traditional Legal",

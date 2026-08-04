@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 export function Blog() {
   return (
-    <section id={blog.id} className="bg-paper-soft py-16 sm:py-20 md:py-20">
+    <section id={blog.id} className="bg-[#FBFBFB] py-16 sm:py-20 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-8">
         <Reveal variants={fadeUpBlur} className="max-w-2xl">
           <p className="text-sm font-medium uppercase tracking-[0.18em] text-black">

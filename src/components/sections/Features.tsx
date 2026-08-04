@@ -8,7 +8,7 @@ import { fadeUpBlur, fadeUp, staggerContainer, springSoft } from "@/lib/motion";
 
 export function Features() {
   return (
-    <section id={features.id} className="bg-paper py-16 sm:py-20 md:py-28">
+    <section id={features.id} className="bg-[#FFFFFF] py-16 sm:py-20 md:py-28">
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:gap-12 sm:px-5 md:px-8">
         <Reveal
           variants={fadeUpBlur}
@@ -19,8 +19,7 @@ export function Features() {
               {features.eyebrow}
             </p>
             <h2 className="mt-4 text-[1.75rem] font-medium  tracking-tight text-ink sm:text-3xl md:text-4xl lg:text-5xl">
-              {/* {features.headline} */}
-              Built On Trust.<br className="hidden lg:block" /> Driven By Technology.
+              {features.headline} <br className="hidden lg:block" /> {features.headline2}
             </h2>
           </div>
           <p className="text-sm leading-relaxed text-black sm:text-base md:text-lg">
@@ -39,7 +38,7 @@ export function Features() {
                 <motion.article
                   initial="rest"
                   whileHover="hover"
-                  className=" flex h-full flex-col rounded-2xl border border-hairline bg-paper-soft p-5 transition-colors duration-300 hover:border-black/20 sm:p-6"
+                  className=" flex h-full flex-col rounded-2xl border border-hairline bg-[#FFFFFF] p-5 transition-colors duration-300 hover:border-black/20 sm:p-6"
                 >
                   <motion.div
                     className="flex h-full flex-col"

@@ -9,17 +9,22 @@ const cellPad = "px-5 py-4 md:px-6 md:py-5";
 
 export function Compare() {
   return (
-    <section id={compare.id} className="bg-surface py-20">
+    <section id={compare.id} className="bg-[#FBFBFB] py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-8">
-        <Reveal variants={fadeUpBlur} className="max-w-3xl text-left">
-          <p className="text-sm font-medium uppercase tracking-[0.18em] text-black">
-            {compare.eyebrow}
-          </p>
-          <h2 className="mt-3 text-[1.75rem] font-medium tracking-tight text-black sm:text-3xl md:text-4xl lg:text-5xl">
-            {compare.headline}
-          </h2>
-          <p className="mt-3 max-w-xl text-sm text-neutral-600 sm:mt-4 sm:text-base">
-            {compare.subcopy}
+        <Reveal
+          variants={fadeUpBlur}
+          className="grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-16"
+        >
+          <div>
+            <p className="text-sm font-medium uppercase tracking-[0.18em] text-black">
+              {compare.eyebrow}
+            </p>
+            <h2 className="mt-4 text-[1.75rem] font-medium  tracking-tight text-ink sm:text-3xl md:text-4xl lg:text-5xl">
+              {compare.headline} <br className="lg:block hidden"/> {compare.headline2}
+            </h2>
+          </div>
+          <p className="text-sm leading-relaxed text-black sm:text-base md:text-lg">
+            {compare.subcopy} <br className="lg:block hidden" /> {compare.subcopy2}
           </p>
         </Reveal>
 
@@ -54,7 +59,7 @@ export function Compare() {
                   </div>
                 </div>
 
-                <div className="bg-navy px-5 py-4">
+                <div className="bg-black px-5 py-4">
                   <div className="flex items-start gap-3">
                     <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/15 text-white">
                       <Check size={12} strokeWidth={2.5} />
@@ -83,7 +88,7 @@ export function Compare() {
               <col className="w-[36%]" />
             </colgroup>
             <thead>
-              <tr className="bg-navy text-white">
+              <tr className="bg-black text-white">
                 <th
                   scope="col"
                   className={`${cellPad} align-middle text-sm font-semibold md:text-base`}
@@ -116,17 +121,17 @@ export function Compare() {
                 >
                   <th
                     scope="row"
-                    className={`${cellPad} align-top text-sm font-semibold text-black md:text-base`}
+                    className={`${cellPad} align-top text-sm font-semibold text-black md:text-base bg-[#FBFBFB]`}
                   >
                     {row.feature}
                   </th>
                   <td
-                    className={`${cellPad} align-top text-sm leading-relaxed text-neutral-500 md:text-base`}
+                    className={`${cellPad} align-top text-sm leading-relaxed text-neutral-500 md:text-base bg-[#FBFBFB]`}
                   >
                     {row.traditional}
                   </td>
                   <td
-                    className={`${cellPad} align-top bg-surface-blue/40 text-sm font-medium leading-relaxed text-black md:text-base`}
+                    className={`${cellPad} align-top bg-white text-sm font-medium leading-relaxed text-black md:text-base`}
                   >
                     {row.lawvix}
                   </td>

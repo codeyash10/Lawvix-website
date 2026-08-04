@@ -16,7 +16,7 @@ export function PracticeAreas() {
   const active = areas.find((area) => area.id === activeId) ?? areas[0];
 
   return (
-    <section id={practiceAreas.id} className="bg-paper-soft py-16 sm:py-20 md:py-20">
+    <section id={practiceAreas.id} className="bg-[#FFFFFF] py-16 sm:py-20 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
         <Reveal variants={fadeUpBlur} className="text-left">
           <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-black sm:text-xs">
@@ -37,7 +37,7 @@ export function PracticeAreas() {
                   key={area.id}
                   className={cn(
                     "rounded-2xl border lg:p-5 p-3 transition-colors",
-                    isOpen ? "border-hairline bg-paper" : "border-black/10 bg-white",
+                    isOpen ? "border-hairline bg-[#FFFFFF]" : "border-black/10 bg-white",
                   )}
                 >
                   <button
