@@ -4,22 +4,21 @@ import type { IconName } from "./icons";
 
 export const hero = {
   id: "top",
-  image: { src: "/images/hero.jpg", alt: "Law library shelves" },
+  image: { src: "/images/hero.png", alt: "Law library shelves" },
   eyebrow: "Online legal services",
-  headline: "Legal solutions, reimagined for a modern world.",
+  headline: "Legal Solutions, Reimagined For A Modern World.",
   subcopy:
     "Get legal help in 24–48 hours with verified lawyers for flat-fee contracts, compliance, disputes & IP.",
-  primaryCta: { label: "Take the Next Step", href: "#contact" },
+  primaryCta: { label: "Get In Touch", href: "#contact" },
   secondaryCta: { label: "See how it works", href: "#process" },
 } as const;
 
 export const features = {
   id: "features",
   eyebrow: "Features",
-  headline: "Built on trust. Driven by technology.",
+  headline: "Built On Trust. Driven By Technology.",
   subcopy:
     "Lawvix brings together human judgment and modern tooling so every matter stays clear, secure, and on schedule.",
-  cta: { label: "Explore all features", href: "#solutions" },
   items: [
     {
       icon: "ShieldCheck" as IconName,
@@ -48,43 +47,6 @@ export const features = {
   ],
 } as const;
 
-export const compare = {
-  id: "compare",
-  eyebrow: "Compare",
-  headline: "Standard vs. Lawvix",
-  subcopy:
-    "See how a modern legal operating system outperforms legacy ways of working.",
-  labels: {
-    traditional: "Traditional",
-    traditionalFull: "Traditional Legal",
-    lawvix: "Lawvix",
-    lawvixFull: "Lawvix Solution",
-    feature: "Key Features",
-  },
-  rows: [
-    {
-      feature: "Onboarding",
-      traditional: "Manual paperwork, weeks of setup",
-      lawvix: "Guided digital intake in hours",
-    },
-    {
-      feature: "Processing Time",
-      traditional: "Weeks to months",
-      lawvix: "24–48 hours average",
-    },
-    {
-      feature: "Support System",
-      traditional: "Office-hours only",
-      lawvix: "Dedicated specialists + 24/7 cover",
-    },
-    {
-      feature: "Transparency",
-      traditional: "Limited visibility",
-      lawvix: "Live status & clear milestones",
-    },
-  ],
-} as const;
-
 export const stats = {
   items: [
     { value: 10, suffix: "K+", label: "Successful cases" },
@@ -98,33 +60,38 @@ export const process = {
   id: "process",
   eyebrow: "How it works",
   headline: "Simple. Transparent. Streamlined.",
+  subcopy:
+    "From submitting your request to receiving the final resolution, we ensure a smooth, transparent, and hassle-free experience.",
   steps: [
     {
       num: "01",
       title: "Submit Your Request",
       description: "Share your legal requirement with us online.",
+      image: "/images/process/step-01.png",
     },
     {
       num: "02",
-      title: "Consultation",
+      title: "Connect With Our Experts",
       description: "Our legal experts provide the right advice.",
+      image: "/images/process/step-02.png",
     },
     {
       num: "03",
-      title: "Processing",
+      title: "We Handle The Paperwork",
       description: "We prepare and process documents securely.",
+      image: "/images/process/step-03.png",
     },
     {
       num: "04",
-      title: "Resolution",
+      title: "Receive Your Final Solution",
       description: "Receive updates and ongoing support.",
+      image: "/images/process/step-04.png",
     },
   ],
 } as const;
 
 export const expertise = {
   id: "solutions",
-  image: { src: "/images/arches.jpg", alt: "Architectural arches" },
   eyebrow: "Expertise",
   headline: "Where expertise meets innovation",
   subcopy:
@@ -143,7 +110,7 @@ export const expertise = {
         "Plans tailored to your risk profile, timeline, and business goals.",
     },
     {
-      icon: "Lock" as IconName,
+      icon: "ShieldCheck" as IconName,
       title: "Secure & Confidential",
       description:
         "Enterprise-grade security with confidentiality at every layer.",
@@ -249,10 +216,10 @@ export const blog = {
   id: "resources",
   eyebrow: "Resources",
   headline: "Knowledge that empowers.",
-  readMore: "Read More →",
   posts: [
     {
-      image: "/images/blog-1.jpg",
+      image: "/images/blog_grey_1.png",
+      imageColor: "/images/blog_color_1.png",
       category: "Strategy",
       title: "How modern counsel shortens deal cycles",
       excerpt:
@@ -260,7 +227,8 @@ export const blog = {
       href: "#resources",
     },
     {
-      image: "/images/blog-2.jpg",
+      image: "/images/blog_grey_2.png",
+      imageColor: "/images/blog_color_2.png",
       category: "Compliance",
       title: "Building transparency into every matter",
       excerpt:
@@ -268,7 +236,8 @@ export const blog = {
       href: "#resources",
     },
     {
-      image: "/images/blog-3.jpg",
+      image: "/images/blog_grey_3.png",
+      imageColor: "/images/blog_color_3.png",
       category: "Insight",
       title: "The quiet power of structured legal workflows",
       excerpt:
@@ -278,23 +247,14 @@ export const blog = {
   ],
 } as const;
 
-export const finalCta = {
-  id: "contact",
-  headline: "Your legal partner in every step of the way",
-  subcopy:
-    "Experience the future of legal services with Lawvix. Reliable. Transparent. Efficient.",
-} as const;
-
 /** Convenience bundle for the homepage */
 export const homeContent = {
   hero,
   features,
-  compare,
   stats,
   process,
   expertise,
   practiceAreas,
   faq,
   blog,
-  finalCta,
 } as const;

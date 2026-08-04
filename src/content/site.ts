@@ -44,11 +44,12 @@ export const seo = {
 
 export const header = {
   nav: [
+    { label: "Home", href: "#top" },
     { label: "Features", href: "#features" },
     { label: "Compare", href: "#compare" },
     { label: "Solutions", href: "#solutions" },
     { label: "Resources", href: "#resources" },
-    { label: "Contact Us", href: "#contact" },
+    { label: "Get In Touch", href: "#contact" },
   ],
 } as const;
 
@@ -78,6 +79,6 @@ export const footer = {
   copyright: "© 2026 Lawvix. All rights reserved.",
   legal: [
     { label: "Privacy Policy", href: "#legal-privacy-policy" },
-    { label: "Terms of Service", href: "#legal-terms-and-conditions" },
+    { label: "T&C", href: "#legal-terms-and-conditions" },
   ],
 } as const;

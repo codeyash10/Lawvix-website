@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 type ButtonProps = {
   children: React.ReactNode;
   href?: string;
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "light";
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "light" | "dark";
   size?: "sm" | "md" | "lg";
   className?: string;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
@@ -19,18 +19,19 @@ type ButtonProps = {
 const variants = {
   primary:
     "bg-brand text-white hover:bg-[#1a75ff] border border-brand shadow-[0_0_24px_rgba(0,102,255,0.45)]",
-  light: "bg-white text-navy hover:bg-white/90 border border-white",
+  light: "bg-white text-black hover:bg-white/90 border border-white",
   secondary:
     "bg-transparent text-white border border-white/40 hover:bg-white/10 hover:border-white/70",
   outline:
     "bg-transparent text-navy border border-navy/20 hover:border-brand hover:text-brand",
   ghost: "bg-transparent text-navy border border-transparent hover:text-brand",
+  dark: "bg-black text-white hover:bg-neutral-800 border border-black",
 };
 
 const sizes = {
-  sm: "min-h-10 px-5 py-2 text-sm rounded-full",
-  md: "min-h-11 px-6 py-3 text-sm sm:px-7 rounded-full",
-  lg: "min-h-12 px-7 py-3.5 text-sm sm:px-9 sm:text-base rounded-full",
+  sm: "min-h-11 px-6 py-2 text-base rounded-full",
+  md: "min-h-11 lg:px-8 lg:py-4 p-3 lg:text-base text-sm rounded-full",
+  lg: "min-h-12 px-7 py-3.5 text-sm sm:px-8 sm:py-5 sm:text-base md:text-lg rounded-full",
 };
 
 export function Button({
@@ -45,7 +46,7 @@ export function Button({
   iconPosition = "left",
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 font-semibold tracking-tight transition-colors duration-300 cursor-pointer",
+    "inline-flex items-center justify-center gap-2 font-medium tracking-tight transition-colors duration-300 cursor-pointer",
     variants[variant],
     sizes[size],
     className,
