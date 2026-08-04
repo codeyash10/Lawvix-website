@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { Play } from "lucide-react";
+import { Play, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useIntroPhase } from "@/components/AppShell";
 import { Button } from "@/components/ui/Button";
@@ -44,21 +44,22 @@ export function Hero() {
           alt={hero.image.alt}
           fill
           priority
-          className="object-cover object-[center_35%] grayscale sm:object-center"
+          className="object-cover object-[center_35%] sm:object-center"
           sizes="100vw"
         />
       </motion.div>
 
       <motion.div
-        className="absolute inset-0 bg-navy/50 md:bg-transparent"
+        className="absolute inset-0 bg-black/50 md:bg-transparent"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, delay: 0.15 }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/50 to-navy/85 md:hidden" />
-      <div className="absolute inset-0 hidden bg-gradient-to-r from-navy/90 via-navy/55 to-navy/20 md:block" />
-      <div className="absolute inset-0 hidden bg-gradient-to-t from-navy/50 via-transparent to-navy/30 md:block" />
-      <div className="pointer-events-none absolute inset-0 hero-glow opacity-80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/85 md:hidden" />
+      <div className="absolute inset-0 hidden bg-gradient-to-r from-black/80 to-transparent md:block" />
+
+      <div className="absolute inset-x-0 bottom-0 z-10 h-3 w-full bg-black/30" />
+      <div className="absolute bottom-0 left-0 z-10 h-3 w-1/2 bg-black" />
 
       {/* Crediple-style YAKA slot — fly target, then static until scroll */}
       <div
@@ -82,16 +83,16 @@ export function Hero() {
         ) : null}
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-5 pb-10 pt-[16rem] sm:justify-center sm:px-6 sm:pb-12 sm:pt-28 md:px-8 md:pb-14 md:pt-24">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-5 pb-10 pt-[10rem] sm:justify-center sm:px-6 sm:pb-12 sm:pt-28 md:px-8 md:pb-14 md:pt-24">
         <motion.div
-          className="w-full max-w-xl md:max-w-2xl"
+          className="w-full  lg:max-w-4xl"
           variants={heroContainer}
           initial="hidden"
           animate="visible"
         >
           <motion.p
             variants={heroItem}
-            className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-white/65 sm:mb-4 sm:text-xs"
+            className="mb-3 text-[11px] font-medium uppercase tracking-[0.22em] text-white sm:mb-4 sm:text-xs"
           >
             {hero.eyebrow}
           </motion.p>
@@ -105,25 +106,25 @@ export function Hero() {
 
           <motion.p
             variants={heroItem}
-            className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-white/75 sm:mt-5 sm:text-base md:mt-6 md:text-lg"
+            className="mt-4 max-w-lg text-[0.95rem] leading-relaxed text-white/75 sm:mt-5 sm:text-base md:mt-6 md:text-lg"
           >
             {hero.subcopy}
           </motion.p>
 
           <motion.div
             variants={heroItem}
-            className="mt-7 flex w-full flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+            className="mt-7 flex w-full flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5"
           >
             <Button
               href={hero.primaryCta.href}
               variant="light"
-              size="lg"
+              size="md"
               className="w-full justify-center sm:w-auto"
             >
               {hero.primaryCta.label}
             </Button>
 
-            <a
+            {/* <a
               href={hero.secondaryCta.href}
               onClick={(e) => {
                 e.preventDefault();
@@ -135,20 +136,57 @@ export function Hero() {
                 <Play size={12} fill="currentColor" />
               </span>
               {hero.secondaryCta.label}
-            </a>
+            </a> */}
 
-            <Button
-              href={hero.secondaryCta.href}
-              variant="secondary"
-              size="lg"
-              className="hidden justify-center border-white/50 sm:inline-flex sm:w-auto"
-              icon={<Play size={14} fill="currentColor" />}
-            >
-              {hero.secondaryCta.label}
-            </Button>
+            <div className="inline-flex sm:w-auto">
+              <Button
+                href={hero.secondaryCta.href}
+                variant="secondary"
+                size="md"
+                className="w-full justify-center border-white/50"
+              >
+                {hero.secondaryCta.label}
+              </Button>
+            </div>
           </motion.div>
         </motion.div>
       </div>
+
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.9, ease: easeOutExpo }}
+        className="absolute bottom-6 right-4 z-10 hidden flex-col gap-5 !rounded-[14px] bg-black/[0.08] px-6 py-5 border border-white/10 backdrop-blur-2xl sm:right-6 md:bottom-10 md:right-10 lg:flex lg:right-16"
+        // style={{
+        //   borderRadius: "14px !important",
+        //   border: "1px solid transparent",
+        //   borderImageSource:
+        //     "linear-gradient(115.43deg, rgba(255, 255, 255, 0.5) 3.24%, rgba(255, 255, 255, 0) 100%)",
+        //   borderImageSlice: 1,
+        // }}
+      >
+        <p className="text-xl font-medium text-white">Trusted Legal Advisors</p>
+        <div className="flex items-center">
+          {[
+            "/images/legal_advisors_1.png",
+            "/images/legal_advisors_2.png",
+            "/images/legal_advisors_3.png",
+            "/images/legal_advisors_4.png",
+          ].map((src) => (
+            <div
+              key={src}
+              className="-ml-[14px] relative h-10 w-10 overflow-hidden rounded-full first:ml-0"
+            >
+              <Image src={src} alt="" fill className="object-cover" sizes="40px" />
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center gap-1.5">
+          <Star size={20} className="fill-[#FF9B00] text-[#FF9B00]" />
+          <span className="text-2xl font-bold text-white">4.5</span>
+          <span className="text-lg text-white">Trust Score</span>
+        </div>
+      </motion.div>
     </section>
   );
 }

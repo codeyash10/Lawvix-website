@@ -8,29 +8,27 @@ import { fadeUpBlur, fadeUp, staggerContainer, springSoft } from "@/lib/motion";
 
 export function Features() {
   return (
-    <section id={features.id} className="bg-white py-10">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:gap-12 sm:px-5 md:px-8 lg:grid-cols-2 lg:gap-16">
-        <Reveal variants={fadeUpBlur} className="max-w-xl lg:max-w-md">
-          <p className="text-sm font-medium uppercase tracking-[0.18em] text-neutral-500">
-            {features.eyebrow}
-          </p>
-          <h2 className="mt-4 text-[1.75rem] font-semibold tracking-tight text-black sm:text-3xl md:text-4xl lg:text-5xl">
-            {features.headline}
-          </h2>
-          <p className="mt-5 text-sm leading-relaxed text-neutral-600 sm:text-base md:text-lg">
+    <section id={features.id} className="bg-[#FFFFFF] py-16 sm:py-20 md:py-28">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:gap-12 sm:px-5 md:px-8">
+        <Reveal
+          variants={fadeUpBlur}
+          className="grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-16"
+        >
+          <div>
+            <p className="text-sm font-medium uppercase tracking-[0.18em] text-black">
+              {features.eyebrow}
+            </p>
+            <h2 className="mt-4 text-[1.75rem] font-medium  tracking-tight text-ink sm:text-3xl md:text-4xl lg:text-5xl">
+              {features.headline} <br className="hidden lg:block" /> {features.headline2}
+            </h2>
+          </div>
+          <p className="text-sm leading-relaxed text-black sm:text-base md:text-lg">
             {features.subcopy}
           </p>
-          <a
-            href={features.cta.href}
-            className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-black underline-offset-4 transition hover:underline sm:mt-8"
-          >
-            {features.cta.label}
-            <span aria-hidden>→</span>
-          </a>
         </Reveal>
 
         <Stagger
-          className="grid auto-rows-fr gap-3 sm:gap-4 md:grid-cols-2"
+          className="grid auto-rows-fr grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-4"
           variants={staggerContainer}
         >
           {features.items.map((feature) => {
@@ -40,32 +38,20 @@ export function Features() {
                 <motion.article
                   initial="rest"
                   whileHover="hover"
-                  className="group flex h-full flex-col border border-navy/10 bg-surface p-5 transition-colors duration-300 hover:border-brand/25 hover:bg-white sm:p-6"
+                  className=" flex h-full flex-col rounded-2xl border border-hairline bg-[#FFFFFF] p-5 transition-colors duration-300 hover:border-black/20 sm:p-6"
                 >
                   <motion.div
                     className="flex h-full flex-col"
-                    variants={{
-                      rest: { y: 0 },
-                      hover: { y: -6, transition: springSoft },
-                    }}
                   >
                     <motion.div
-                      variants={{
-                        rest: { scale: 1, rotate: 0 },
-                        hover: {
-                          scale: 1.12,
-                          rotate: -4,
-                          transition: springSoft,
-                        },
-                      }}
                       className="mb-4 inline-flex sm:mb-5"
                     >
-                      <Icon className="text-black" size={26} strokeWidth={1.5} />
+
                     </motion.div>
-                    <h3 className="text-base font-semibold tracking-tight text-black sm:text-lg">
+                    <h3 className="font-bold tracking-tight text-black text-xl lg:max-w-[5rem]">
                       {feature.title}
                     </h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600">
+                    <p className="mt-4 flex-1 text-sm leading-relaxed text-[#454545CC]">
                       {feature.description}
                     </p>
                   </motion.div>

@@ -44,11 +44,12 @@ export const seo = {
 
 export const header = {
   nav: [
+    { label: "Home", href: "#top" },
     { label: "Features", href: "#features" },
     { label: "Compare", href: "#compare" },
     { label: "Solutions", href: "#solutions" },
     { label: "Resources", href: "#resources" },
-    { label: "Contact Us", href: "#contact" },
+    { label: "Get In Touch", href: "#contact" },
   ],
 } as const;
 
@@ -58,26 +59,26 @@ export const footer = {
   solutions: {
     heading: "Solutions",
     links: [
-      { label: "Business Law", href: "/solutions/business-law" },
-      { label: "Contracts", href: "/solutions/contracts" },
-      { label: "Compliance", href: "/solutions/compliance" },
-      { label: "Disputes", href: "/solutions/disputes" },
-      { label: "IP Law", href: "/solutions/ip-law" },
+      { label: "Business Law", href: "#practice-areas" },
+      { label: "Contracts", href: "#practice-areas" },
+      { label: "Compliance", href: "#practice-areas" },
+      { label: "Disputes", href: "#practice-areas" },
+      { label: "IP Law", href: "#practice-areas" },
     ],
   },
   company: {
     heading: "Company",
     links: [
-      { label: "About", href: "/about" },
-      { label: "Features", href: "/features" },
-      { label: "Resources", href: "/resources" },
-      { label: "Compare", href: "/compare" },
-      { label: "Contact", href: "/contact" },
+      { label: "About", href: "#top" },
+      { label: "Features", href: "#features" },
+      { label: "Resources", href: "#resources" },
+      { label: "Compare", href: "#compare" },
+      { label: "Contact", href: "#contact" },
     ],
   },
   copyright: "© 2026 Lawvix. All rights reserved.",
   legal: [
     { label: "Privacy Policy", href: "#legal-privacy-policy" },
-    { label: "Terms of Service", href: "#legal-terms-and-conditions" },
+    { label: "T&C", href: "#legal-terms-and-conditions" },
   ],
 } as const;

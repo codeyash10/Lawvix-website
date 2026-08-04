@@ -5,14 +5,14 @@ export {
   homeContent,
   hero,
   features,
-  compare,
   stats,
   process,
   expertise,
   practiceAreas,
   faq,
-  blog,
+  compare,
   finalCta,
+  blog,
 } from "./home";
 export type { PracticeAreaId } from "./home";
 export { icons, getIcon } from "./icons";

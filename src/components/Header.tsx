@@ -7,8 +7,11 @@ import { Menu, X } from "lucide-react";
 import { scrollToSection } from "@/lib/scroll";
 import { header as headerContent, site } from "@/content";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/Button";
 
-const links = headerContent.nav;
+const allLinks = headerContent.nav;
+const links = allLinks.slice(0, -1);
+const ctaLink = allLinks[allLinks.length - 1];
 
 type NavHref = (typeof links)[number]["href"];
 
@@ -113,11 +116,11 @@ export function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-300",
         scrolled || open
-          ? "border-b border-navy/8 bg-white/95 shadow-sm backdrop-blur-md"
-          : "bg-transparent",
+          ? "border-b border-black/8 bg-white/95 shadow-sm backdrop-blur-md"
+          : "border-b border-white/10 bg-black/[0.02] backdrop-blur-[40px]",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-5 md:h-20 md:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-5 md:h-20 md:px-8 lg:h-auto lg:px-12 lg:py-4 xl:py-4">
         <a
           href="#top"
           className="relative z-10 flex items-center"
@@ -132,14 +135,17 @@ export function Header() {
             width={95}
             height={42}
             className={cn(
-              "h-7 w-auto transition-all duration-300 md:h-8",
+              "h-10 w-auto transition-all duration-300 md:h-12",
               invertLogo && "brightness-0 invert",
             )}
             priority
           />
         </a>
 
-        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Primary">
+        <nav
+          className="hidden w-[420px] items-center justify-between lg:flex xl:w-[480px]"
+          aria-label="Primary"
+        >
           {links.map((link) => {
             const isActive = activeHref === link.href;
             return (
@@ -152,28 +158,36 @@ export function Header() {
                   goTo(link.href);
                 }}
                 className={cn(
-                  "relative pb-1.5 text-sm font-medium tracking-tight transition-colors",
+                  "text-base transition-colors",
+                  isActive ? "font-bold" : "font-normal",
                   scrolled
                     ? isActive
-                      ? "text-navy"
-                      : "text-muted hover:text-navy"
-                    : "text-white/85 hover:text-white",
+                      ? "text-black"
+                      : "text-muted hover:text-black"
+                    : isActive
+                      ? "text-white"
+                      : "text-white/70 hover:text-white",
                 )}
               >
                 {link.label}
-                <span
-                  aria-hidden
-                  className={cn(
-                    "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-brand transition-transform duration-300 ease-out",
-                    isActive ? "scale-x-100" : "scale-x-0",
-                  )}
-                />
               </a>
             );
           })}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <Button
+            href={ctaLink.href}
+            onClick={(e) => {
+              e.preventDefault();
+              window.location.href = `mailto:${site.email}`;
+            }}
+            variant="dark"
+            size="sm"
+          >
+            {ctaLink.label}
+          </Button>
+
           {/* Crediple-style: YAKA lands in header after scroll */}
           <AnimatePresence mode="popLayout">
             {scrolled ? (
@@ -185,19 +199,19 @@ export function Header() {
                 transition={{ type: "spring", stiffness: 180, damping: 22 }}
                 className="flex items-center gap-3 overflow-hidden pl-1 select-none"
               >
-                <div className="h-5 w-px shrink-0 bg-navy/15" />
+                <div className="h-8 w-px shrink-0 bg-black/15" />
                 <a
                   href={site.brandUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="A YAKA Brand"
-                  className="relative block h-5 w-[22px] shrink-0"
+                  className="relative block h-8 w-[40px] shrink-0"
                 >
                   <Image
                     src={site.yaka.src}
                     alt="YAKA"
                     fill
-                    sizes="22px"
+                    sizes="30px"
                     className="object-contain"
                   />
                 </a>
@@ -225,7 +239,7 @@ export function Header() {
                   src={site.yaka.src}
                   alt="YAKA"
                   fill
-                  sizes="28px"
+                  sizes="40px"
                   className="object-contain"
                 />
               </motion.a>
@@ -237,7 +251,7 @@ export function Header() {
             aria-expanded={open}
             className={cn(
               "relative z-10 inline-flex h-11 w-11 items-center justify-center",
-              scrolled || open ? "text-navy" : "text-white",
+              scrolled || open ? "text-black" : "text-white",
             )}
             onClick={() => setOpen((v) => !v)}
           >
@@ -253,10 +267,10 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="absolute inset-x-0 top-0 min-h-dvh bg-white px-4 pb-10 pt-24 sm:px-5 lg:hidden"
+            className="absolute inset-x-0 top-0 min-h-dvh bg-white px-4 pb-10 pt-20 sm:px-5 lg:hidden"
           >
             <nav className="flex flex-col gap-1" aria-label="Mobile">
-              {links.map((link, i) => {
+              {allLinks.map((link, i) => {
                 const isActive = activeHref === link.href;
                 return (
                   <motion.a
@@ -266,7 +280,7 @@ export function Header() {
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.05 * i }}
-                    className="relative flex min-h-12 w-fit items-center pb-1 text-2xl font-semibold tracking-tight text-navy"
+                    className="relative flex min-h-10 w-fit items-center pb-1 text-lg font-semibold tracking-tight text-black"
                     onClick={(e) => {
                       e.preventDefault();
                       goTo(link.href);
@@ -276,7 +290,7 @@ export function Header() {
                     <span
                       aria-hidden
                       className={cn(
-                        "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-brand transition-transform duration-300 ease-out",
+                        "pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-black transition-transform duration-300 ease-out",
                         isActive ? "scale-x-100" : "scale-x-0",
                       )}
                     />

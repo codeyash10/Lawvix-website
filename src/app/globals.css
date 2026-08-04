@@ -12,6 +12,15 @@
   --brand-bright: #3b82f6;
   --border: rgba(10, 25, 47, 0.1);
   --header-offset: 5.5rem;
+
+  /* Monochrome palette — landing page redesign */
+  --ink: #232323;
+  --ink-muted: rgba(69, 69, 69, 0.8);
+  --paper: #fdfdfd;
+  --paper-soft: #fbfbfb;
+  --hairline: rgba(35, 35, 35, 0.1);
+  --panel-dark: #111111;
+  --panel-dark-border: rgba(255, 255, 255, 0.1);
 }
 
 @theme inline {
@@ -25,6 +34,14 @@
   --color-brand: var(--brand);
   --color-brand-bright: var(--brand-bright);
   --font-sans: var(--font-geist-sans);
+
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-paper: var(--paper);
+  --color-paper-soft: var(--paper-soft);
+  --color-hairline: var(--hairline);
+  --color-panel-dark: var(--panel-dark);
+  --color-panel-dark-border: var(--panel-dark-border);
 }
 
 html {
@@ -42,11 +59,9 @@ section[id],
 [id="top"],
 [id="features"],
 [id="solutions"],
-[id="compare"],
 [id="process"],
 [id="practice-areas"],
-[id="resources"],
-[id="contact"] {
+[id="resources"] {
   scroll-margin-top: var(--header-offset);
 }
 
@@ -82,12 +97,6 @@ a {
 
 .scrollbar-none::-webkit-scrollbar {
   display: none;
-}
-
-.hero-glow {
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 35%, rgba(37, 99, 235, 0.28), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 80% 10%, rgba(30, 80, 162, 0.18), transparent 65%);
 }
 
 .cta-pinstripe {

@@ -3,17 +3,16 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Features } from "@/components/sections/Features";
-import { Compare } from "@/components/sections/Compare";
 import { Stats } from "@/components/sections/Stats";
 import { Process } from "@/components/sections/Process";
 import { Expertise } from "@/components/sections/Expertise";
 import { PracticeAreas } from "@/components/sections/PracticeAreas";
 import { FAQ } from "@/components/sections/FAQ";
 import { Blog } from "@/components/sections/Blog";
-import { FinalCTA } from "@/components/sections/FinalCTA";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BackToTop } from "@/components/BackToTop";
 import { seo, site } from "@/content";
+import { Compare } from "@/components/sections/Compare";
 
 export const metadata: Metadata = {
   title: {
@@ -104,7 +103,6 @@ export default function Home() {
         <PracticeAreas />
         <FAQ />
         <Blog />
-        <FinalCTA />
       </main>
       <Footer />
       <BackToTop />
