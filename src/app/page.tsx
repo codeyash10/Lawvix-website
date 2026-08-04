@@ -12,6 +12,7 @@ import { Blog } from "@/components/sections/Blog";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BackToTop } from "@/components/BackToTop";
 import { seo, site } from "@/content";
+import { Compare } from "@/components/sections/Compare";
 
 export const metadata: Metadata = {
   title: {
@@ -95,6 +96,7 @@ export default function Home() {
       <main>
         <Hero />
         <Features />
+        <Compare />
         <Stats />
         <Process />
         <Expertise />

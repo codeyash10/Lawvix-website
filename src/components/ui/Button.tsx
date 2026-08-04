@@ -14,6 +14,7 @@ type ButtonProps = {
   type?: "button" | "submit";
   icon?: React.ReactNode;
   iconPosition?: "left" | "right";
+  disableComingSoon?: boolean;
 };
 
 const variants = {
@@ -44,6 +45,7 @@ export function Button({
   type = "button",
   icon,
   iconPosition = "left",
+  disableComingSoon,
 }: ButtonProps) {
   const classes = cn(
     "inline-flex items-center justify-center gap-2 font-medium tracking-tight transition-colors duration-300 cursor-pointer",
@@ -64,6 +66,7 @@ export function Button({
     return (
       <motion.a
         href={href}
+        data-coming-soon={disableComingSoon ? "false" : undefined}
         onClick={(e) => {
           if (onClick) {
             onClick(e);

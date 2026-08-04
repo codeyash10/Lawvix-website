@@ -47,6 +47,50 @@ export const features = {
   ],
 } as const;
 
+export const compare = {
+  id: "compare",
+  eyebrow: "Compare",
+  headline: "Standard vs. Lawvix",
+  subcopy:
+    "See how a modern legal operating system outperforms legacy ways of working.",
+  labels: {
+    traditional: "Traditional",
+    traditionalFull: "Traditional Legal",
+    lawvix: "Lawvix",
+    lawvixFull: "Lawvix Solution",
+    feature: "Key Features",
+  },
+  rows: [
+    {
+      feature: "Onboarding",
+      traditional: "Manual paperwork, weeks of setup",
+      lawvix: "Guided digital intake in hours",
+    },
+    {
+      feature: "Processing Time",
+      traditional: "Weeks to months",
+      lawvix: "24–48 hours average",
+    },
+    {
+      feature: "Support System",
+      traditional: "Office-hours only",
+      lawvix: "Dedicated specialists + 24/7 cover",
+    },
+    {
+      feature: "Transparency",
+      traditional: "Limited visibility",
+      lawvix: "Live status & clear milestones",
+    },
+  ],
+} as const;
+
+export const finalCta = {
+  id: "contact",
+  headline: "Your legal partner in every step of the way",
+  subcopy:
+    "Experience the future of legal services with Lawvix. Reliable. Transparent. Efficient.",
+} as const;
+
 export const stats = {
   items: [
     { value: 10, suffix: "K+", label: "Successful cases" },

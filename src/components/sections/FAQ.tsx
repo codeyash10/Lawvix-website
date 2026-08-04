@@ -45,7 +45,7 @@ export function FAQ() {
                 <div
                   key={item.q}
                   className={cn(
-                    "rounded-2xl border border-hairline p-3",
+                    "rounded-2xl border border-hairline lg:p-5 p-3",
                     isOpen ? "bg-paper" : "bg-white",
                   )}
                 >

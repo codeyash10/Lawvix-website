@@ -10,6 +10,8 @@ export {
   expertise,
   practiceAreas,
   faq,
+  compare,
+  finalCta,
   blog,
 } from "./home";
 export type { PracticeAreaId } from "./home";

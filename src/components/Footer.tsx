@@ -4,6 +4,38 @@ import { useState } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { footer, site } from "@/content";
+import { scrollToSection } from "@/lib/scroll";
+
+function FooterLink({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      className={className}
+      data-coming-soon={href === "#contact" ? "false" : undefined}
+      onClick={(e) => {
+        if (href === "#contact") {
+          e.preventDefault();
+          window.location.href = `mailto:${site.email}`;
+          return;
+        }
+        if (href.startsWith("#")) {
+          e.preventDefault();
+          scrollToSection(href);
+        }
+      }}
+    >
+      {children}
+    </a>
+  );
+}
 
 function Subscribe() {
   const [email, setEmail] = useState("");
@@ -97,13 +129,12 @@ export function Footer() {
               <ul className="flex flex-col gap-3">
                 {footer.solutions.links.map((link) => (
                   <li key={link.label}>
-                    <a
+                    <FooterLink
                       href={link.href}
-                      data-coming-soon="true"
                       className="md:text-base text-sm text-white/80 transition-colors hover:text-white"
                     >
                       {link.label}
-                    </a>
+                    </FooterLink>
                   </li>
                 ))}
               </ul>
@@ -116,13 +147,12 @@ export function Footer() {
               <ul className="flex flex-col gap-3">
                 {footer.company.links.map((link) => (
                   <li key={link.label}>
-                    <a
+                    <FooterLink
                       href={link.href}
-                      data-coming-soon="true"
                       className="md:text-base text-sm text-white/80 transition-colors hover:text-white"
                     >
                       {link.label}
-                    </a>
+                    </FooterLink>
                   </li>
                 ))}
               </ul>

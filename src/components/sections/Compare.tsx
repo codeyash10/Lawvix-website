@@ -9,13 +9,13 @@ const cellPad = "px-5 py-4 md:px-6 md:py-5";
 
 export function Compare() {
   return (
-    <section id={compare.id} className="bg-surface py-10">
+    <section id={compare.id} className="bg-surface py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-8">
         <Reveal variants={fadeUpBlur} className="max-w-3xl text-left">
-          <p className="text-sm font-medium uppercase tracking-[0.18em] text-neutral-500">
+          <p className="text-sm font-medium uppercase tracking-[0.18em] text-black">
             {compare.eyebrow}
           </p>
-          <h2 className="mt-3 text-[1.75rem] font-semibold tracking-tight text-black sm:text-3xl md:text-4xl lg:text-5xl">
+          <h2 className="mt-3 text-[1.75rem] font-medium tracking-tight text-black sm:text-3xl md:text-4xl lg:text-5xl">
             {compare.headline}
           </h2>
           <p className="mt-3 max-w-xl text-sm text-neutral-600 sm:mt-4 sm:text-base">
