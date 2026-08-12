@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { BackToTop } from "@/components/BackToTop";
 import { seo, site } from "@/content";
 import { Compare } from "@/components/sections/Compare";
+import { Contact } from "@/components/sections/Contact";
 
 export const metadata: Metadata = {
   title: {
@@ -103,6 +104,7 @@ export default function Home() {
         <PracticeAreas />
         <FAQ />
         <Blog />
+        <Contact />
       </main>
       <Footer />
       <BackToTop />
