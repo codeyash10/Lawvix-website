@@ -8,5 +8,5 @@ export type ContactPayload = {
 };
 
 export async function submitContactForm(payload: ContactPayload) {
-  await api.post<void>({ ...payload, brand: "lawvix" });
+  await api.post<void>("/contact", { ...payload, brand: "lawvix" });
 }
